@@ -1,0 +1,4 @@
+import { AudioLines, Volume2 } from "lucide-react";
+import { commentary } from "@/lib/matchData";
+
+export function LiveCommentary(){const speak=(text:string)=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(text))}};return <section className="panel commentary-panel"><div className="section-title"><div><small>TACTICAL COMMENTARY</small><h2>What changed</h2></div><AudioLines size={17} aria-hidden="true"/></div><div className="commentary-list">{commentary.map(item=><article key={item.minute}><time>{item.minute}’</time><p>{item.text}</p><button type="button" onClick={()=>speak(item.text)} aria-label={`Read commentary from minute ${item.minute}`}><Volume2 size={14} aria-hidden="true"/></button></article>)}</div></section>}

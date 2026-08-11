@@ -1,0 +1,2 @@
+import { events } from "@/lib/mock";
+export function Events(){return <section className="panel"><div className="section-title"><div><small>LIVE FEED</small><h2>Match events</h2></div></div><div className="event-list" role="list">{events.map(([minute,type,team,tone])=><article className="event-row" key={`${minute}-${type}`} role="listitem"><span className={`event-dot ${tone}`} aria-hidden="true"/><strong>{minute}</strong><span>{type}</span><small>{team}</small></article>)}</div></section>}
