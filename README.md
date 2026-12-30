@@ -2,6 +2,12 @@
 
 TactiQ turns live match events into a compact decision surface for coaches and analysts. The demo combines a responsive Next.js dashboard with a FastAPI REST/WebSocket service and a Python event simulator.
 
+**Live demo:** [tactiq-2y6.pages.dev](https://tactiq-2y6.pages.dev)
+
+## My part
+
+A solo project, with code written with Claude. Two rules applied from the start: no invented statistics, and calculations stay separate from the interface (see `CLAUDE.md`).
+
 ## What works today
 
 - Responsive match dashboard for mobile, tablet and desktop
