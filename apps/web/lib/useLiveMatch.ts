@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { initialStats } from "@/lib/mock";
 import type { ConnectionState, MatchStats } from "@/lib/types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Ohne konfigurierte Adresse gibt es kein Backend, dann läuft sofort der Demo-Datenstrom.
+// Lokal reicht der Entwicklungsserver, dort gilt weiter Port 8000.
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "");
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? API_URL.replace(/^http/, "ws");
 
 export function useLiveMatch(matchId = "match_001") {
@@ -65,7 +67,8 @@ export function useLiveMatch(matchId = "match_001") {
         else retryTimer = setTimeout(connect, 700 * 2 ** retryRef.current);
       };
     };
-    connect();
+    if (API_URL) connect();
+    else startDemo();
     return () => { cancelled = true; socket?.close(); if (retryTimer) clearTimeout(retryTimer); if (demoTimer) clearInterval(demoTimer); };
   }, [applyPayload, matchId, running]);
 
